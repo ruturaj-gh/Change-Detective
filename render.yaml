@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: change-detective-web
+    name: change-detective
     runtime: node
     region: oregon
     plan: 0.5c-512mb
@@ -40,7 +40,7 @@ services:
       - key: SCAN_MODE
         value: agent
       - key: PUBLIC_APP_URL
-        value: https://change-detective-web.onrender.com
+        value: https://change-detective.onrender.com
       - key: DATABASE_URL
         fromDatabase:
           name: change-detective-db

@@ -129,11 +129,11 @@ paid, so review the costs in Render before creating the Blueprint.
 2. When prompted, provide `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` for a
    Google OAuth web client. Render generates `AUTH_SECRET`.
 3. Add
-   `https://change-detective-web.onrender.com/api/auth/google/callback`
+   `https://change-detective.onrender.com/api/auth/google/callback`
    to the OAuth client's authorized redirect URIs.
 4. Finish creating the Blueprint and wait for the database, API, and dashboard
    deploys to complete. The API applies Prisma migrations before starting.
-5. Open `https://change-detective-web.onrender.com`, sign in, and enroll an
+5. Open `https://change-detective.onrender.com`, sign in, and enroll an
    agent from **Settings** to scan a device.
 
 The API and database are not exposed publicly. The dashboard forwards `/api`

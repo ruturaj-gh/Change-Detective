@@ -1,7 +1,15 @@
 /** @type {import('next').NextConfig} */
-const apiUrl = process.env.API_INTERNAL_HOSTPORT
-  ? `http://${process.env.API_INTERNAL_HOSTPORT}`
-  : process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:3001";
+function withHttpProtocol(value) {
+  return /^https?:\/\//i.test(value) ? value : `http://${value}`;
+}
+
+const internalHostPort = process.env.API_INTERNAL_HOSTPORT?.trim();
+const publicApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+const apiUrl = internalHostPort
+  ? withHttpProtocol(internalHostPort)
+  : publicApiUrl
+    ? withHttpProtocol(publicApiUrl)
+    : "http://127.0.0.1:3001";
 
 const nextConfig = {
   // Use Render's private API address when deployed; otherwise use the local API.

@@ -21,7 +21,7 @@ FROM dependencies AS build
 
 COPY . .
 
-ARG NEXT_PUBLIC_API_URL=http://api:3001
+ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 ENV DATABASE_URL=postgresql://build:build@localhost:5432/build
 
