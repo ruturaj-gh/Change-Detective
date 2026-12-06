@@ -116,6 +116,32 @@ another device), set `SCAN_MODE=agent`, rebuild/restart the stack, then enroll
 and run the agent from that device using the command shown in **Settings**.
 The agent connects through the forwarded dashboard URL.
 
+### Deploy to Render
+
+The root `render.yaml` Blueprint creates a public Next.js dashboard, a private
+Fastify API, a private PostgreSQL database, and persistent API data storage.
+The API is configured for agent-based scans; enrolled agents connect through
+the dashboard's `/api` proxy. Render's listed service and database plans are
+paid, so review the costs in Render before creating the Blueprint.
+
+1. Push this repository to GitHub and create a new Blueprint in the Render
+   Dashboard, selecting this repository and its `render.yaml`.
+2. When prompted, provide `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` for a
+   Google OAuth web client. Render generates `AUTH_SECRET`.
+3. Add
+   `https://change-detective-web.onrender.com/api/auth/google/callback`
+   to the OAuth client's authorized redirect URIs.
+4. Finish creating the Blueprint and wait for the database, API, and dashboard
+   deploys to complete. The API applies Prisma migrations before starting.
+5. Open `https://change-detective-web.onrender.com`, sign in, and enroll an
+   agent from **Settings** to scan a device.
+
+The API and database are not exposed publicly. The dashboard forwards `/api`
+requests to the private API, including agent enrollment and scan submissions.
+If you rename the dashboard service, update `PUBLIC_APP_URL` in the Blueprint
+and the Google OAuth redirect URI to match. Verify sign-in, account isolation,
+database persistence, and an enrolled-agent scan before sharing the demo.
+
 Compose creates a separate PostgreSQL database and does not automatically
 import a database installed directly on the host. Export and restore existing
 data separately if you need to keep it.
