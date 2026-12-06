@@ -142,6 +142,12 @@ If you rename the dashboard service, update `PUBLIC_APP_URL` in the Blueprint
 and the Google OAuth redirect URI to match. Verify sign-in, account isolation,
 database persistence, and an enrolled-agent scan before sharing the demo.
 
+Do not create only a Render Web Service for this project: it needs the API and
+database created by the Blueprint. If the dashboard reports a proxy target of
+`127.0.0.1:3001`, it was built without the API address. Deploy the Blueprint
+and confirm the dashboard's `API_INTERNAL_HOSTPORT` references the
+`change-detective-api` private service, then redeploy the dashboard.
+
 Compose creates a separate PostgreSQL database and does not automatically
 import a database installed directly on the host. Export and restore existing
 data separately if you need to keep it.
